@@ -26,9 +26,9 @@ rm(elevhalsa_fil)
 
 telemetry <- skapa_telemetry("elevhalsa")
 
-# Allmänna options - TRUE = visa inte R-felmeddelanden i appen,
-# FALSE = visa felmeddelanden från R på webben
-options(shiny.sanitize.errors = FALSE)
+# Felmeddelanden: på servern visas inga R-fel för användaren (sanitize = TRUE); felet skrivs ändå till appens logg
+# (se Adminportalen, Driftstatus - Loggar). Lokalt i RStudio visas felen i klartext för att underlätta felsökning.
+options(shiny.sanitize.errors = !interactive())
 
 # Gräns för hur få svar en stapel/siffra får bygga på innan den döljs och
 # ersätts med LITET_URVAL_ETIKETT. Databasen heter "sekretess" men just
